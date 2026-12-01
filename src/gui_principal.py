@@ -131,7 +131,6 @@ class MainWindow(QMainWindow):
                 cursor.close(); conexion.close()
     def __init__(self, datos_usuario):
         super().__init__()
-        
         # Buscamos la ruta absoluta basada en donde está guardado este script
         ruta_script = os.path.dirname(__file__) 
         ruta_ui = os.path.abspath(os.path.join(ruta_script, "..", "ui", "menu.ui"))
@@ -148,7 +147,8 @@ class MainWindow(QMainWindow):
         
         # Cargamos los datos de las minutas en las listas y combos al arrancar
         self.cargar_combos_minutas()
-        
+        modulo_inmuebles.cargar_tabla_inmuebles(self)
+        modulo_clientes.cargar_tabla_clientes(self)
     def configurar_interfaz(self):
         # El saludo de bienvenida
         if hasattr(self, 'lbl_bienvenida'):
@@ -183,6 +183,8 @@ class MainWindow(QMainWindow):
         self.btn_guardar_cliente.clicked.connect(lambda: modulo_clientes.guardar_cliente(self))
         self.btn_guardar_inmueble.clicked.connect(lambda: modulo_inmuebles.guardar_inmueble(self))
         self.btn_guardar_minuta.clicked.connect(lambda: modulo_minutas.guardar_minuta(self))
+        self.btn_eliminar_inmueble.clicked.connect(self.accion_eliminar_inmueble)
+        self.btn_eliminar_cliente.clicked.connect(self.accion_eliminar_cliente)
         # --- NUEVO: Conectamos el botón para abrir la ventanita PH ---
         self.btn_datos_ph.clicked.connect(self.abrir_ventana_ph)
         # Conectar botón de guardado
@@ -193,6 +195,7 @@ class MainWindow(QMainWindow):
         self.cmb_tipo_propiedad.currentTextChanged.connect(self.alternar_boton_ph)
         # Lo llamamos una vez al inicio para que el botón arranque bloqueado si dice "Vertical"
         self.alternar_boton_ph(self.cmb_tipo_propiedad.currentText())
+
         # --- NUEVO: Conectamos el combo de estado civil ---
         self.cmb_estado_civil.currentTextChanged.connect(self.alternar_conyuge)
         self.alternar_conyuge(self.cmb_estado_civil.currentText()) # Estado inicial
@@ -217,6 +220,23 @@ class MainWindow(QMainWindow):
             self.btn_datos_ph.setEnabled(True)
         else:
             self.btn_datos_ph.setEnabled(False)
+    def accion_eliminar_inmueble(self):
+        fila_actual = self.tbl_inmuebles.currentRow()
+        if fila_actual == -1:
+            modulo_inmuebles.eliminar_inmueble(self, None)
+            return
+    def accion_eliminar_cliente(self):
+        fila_actual = self.tbl_clientes.currentRow()
+        if fila_actual == -1:
+            modulo_clientes.eliminar_cliente(self, None)
+            return
+
+        item_id = self.tbl_clientes.item(fila_actual, 0)
+        id_persona = int(item_id.text()) if item_id else None
+        modulo_clientes.eliminar_cliente(self, id_persona)
+        item_id = self.tbl_inmuebles.item(fila_actual, 0)
+        id_inmueble = int(item_id.text()) if item_id else None
+        modulo_inmuebles.eliminar_inmueble(self, id_inmueble)
     def cargar_combos_minutas(self):
         """Llena las listas de vendedores/compradores y el combo de inmueble desde la BD"""
         conexion = None
@@ -351,6 +371,7 @@ class MainWindow(QMainWindow):
         
         # 2. Cerramos el panel principal
         self.close()
+    
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     

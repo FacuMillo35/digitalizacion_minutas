@@ -279,7 +279,7 @@ QPushButton:hover {
        <string notr="true">background-color: rgb(114, 190, 250);</string>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>1</number>
       </property>
       <widget class="QWidget" name="INICIO">
        <layout class="QGridLayout" name="gridLayout_3">
@@ -645,6 +645,40 @@ color: rgb(0, 0, 0);</string>
             </property>
             <property name="text">
              <string>GUARDAR</string>
+            </property>
+           </widget>
+          </item>
+          <item row="13" column="1">
+           <widget class="QPushButton" name="btn_eliminar_cliente">
+            <property name="font">
+             <font>
+              <pointsize>11</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">background-color: rgb(153, 153, 153);</string>
+            </property>
+            <property name="text">
+             <string>Eliminar Cliente</string>
+            </property>
+           </widget>
+          </item>
+          <item row="12" column="1">
+           <widget class="QTableWidget" name="tbl_clientes">
+            <property name="styleSheet">
+             <string notr="true">background-color: rgb(255, 255, 255);
+color: rgb(0, 0, 0);</string>
+            </property>
+            <property name="editTriggers">
+             <set>QAbstractItemView::NoEditTriggers</set>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
             </property>
            </widget>
           </item>
@@ -1025,6 +1059,45 @@ color: rgb(0, 0, 0);</string>
              </widget>
             </item>
            </layout>
+          </item>
+          <item row="18" column="1">
+           <widget class="QPushButton" name="btn_eliminar_inmueble">
+            <property name="font">
+             <font>
+              <pointsize>11</pointsize>
+              <weight>75</weight>
+              <bold>true</bold>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">background-color: rgb(154, 154, 154);</string>
+            </property>
+            <property name="text">
+             <string>Eliminar Inmueble</string>
+            </property>
+           </widget>
+          </item>
+          <item row="17" column="1">
+           <widget class="QTableWidget" name="tbl_inmuebles">
+            <property name="font">
+             <font>
+              <pointsize>13</pointsize>
+             </font>
+            </property>
+            <property name="styleSheet">
+             <string notr="true">background-color: rgb(255, 255, 255);
+color: rgb(0, 0, 0);</string>
+            </property>
+            <property name="editTriggers">
+             <set>QAbstractItemView::NoEditTriggers</set>
+            </property>
+            <property name="selectionMode">
+             <enum>QAbstractItemView::SingleSelection</enum>
+            </property>
+            <property name="selectionBehavior">
+             <enum>QAbstractItemView::SelectRows</enum>
+            </property>
+           </widget>
           </item>
          </layout>
         </item>
