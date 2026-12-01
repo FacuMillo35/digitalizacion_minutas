@@ -17,7 +17,7 @@ def guardar_cliente(ventana):
     if conyuge == "":
         conyuge = None
         
-    # --- NUEVO: Capturamos el DNI del cónyuge ---
+    # --- Capturamos el DNI del cónyuge ---
     dni_conyuge = ventana.datos_conyuge_temp.get("dni")
     if dni_conyuge == "":
         dni_conyuge = None
@@ -33,7 +33,6 @@ def guardar_cliente(ventana):
         conexion = mysql.connector.connect(host="localhost", user="root", password="admin123", database="proyecto_final_bd")
         cursor = conexion.cursor()
         
-        # Agregamos dni_conyuge al INSERT
         query = """INSERT INTO personas 
                    (nombre, apellido, dni, domicilio, estado_civil, nombre_conyuge, nupcias, dni_conyuge) 
                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s)"""
